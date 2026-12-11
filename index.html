@@ -145,6 +145,9 @@ export TOPLEVEL=top_tb
 <h3 id="port-configuration">Port Configuration</h3>
 <p>A port configuration is an even more specialized config in case you have not only your own custom build system, but a custom simulation run system as well.  With the port configuration, you create a <code>PortConfig</code> object to the <code>Cosim.connectToSimulation</code> call with information about what unix socket port it should connect to.  In this way, it is no longer necessary for ROHD Cosim to be the launcher of the SystemVerilog simulation: another process can launch the simulation and then ROHD Cosim can attach at the specified port.</p>
 <p>To build this system may require some custom python code to manually pass the port information where it needs to go.  The file <code>python/rohd_port_connector.py</code> can help with a lot of this.</p>
+<p>Its <code>launch_on_port</code> helper accepts separate <code>dart_connect_timeout</code> and
+<code>dart_message_timeout</code> values, in seconds, for startup and post-connection
+inactivity. If the message timeout is omitted, it uses the connection timeout.</p>
 <p>Check out <code>test/port_test.dart</code> for a good example of how to make this work.</p>
 <p>The diagram below shows how the port configuration connects to your simulation.  Your custom build flow generates the simulation executable, and your custom run flow starts the simulation.  You must create some mechanism, such as through a custom cocotb test, to pass port information back to ROHD cosim.  In this diagram, the custom test is launching the actual ROHD process with a port argument on the command line.</p>
 <p><img src="https://github.com/intel/rohd-cosim/raw/main/doc/diagrams/port.png" alt="Port Config Diagram"></p>
@@ -202,7 +205,7 @@ SPDX-License-Identifier: BSD-3-Clause</p>
 <footer>
   <span class="no-break">
     rohd_cosim
-      0.3.0
+      0.4.0
   </span>
   
 </footer>
